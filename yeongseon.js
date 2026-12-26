@@ -1,3 +1,16 @@
+/* 두 홈페이지 공용: 공사 전후 비교. 손으로 밀거나, 가만히 두면 천천히 오간다 */
+(function(){
+"use strict";
+var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll(".ba .cmp").forEach(function(c){
+ var r=document.createElement("input");r.type="range";r.min=0;r.max=100;r.value=50;r.setAttribute("aria-label","공사 전후 비교. 왼쪽으로 밀수록 공사 후 모습이 넓게 보입니다");c.appendChild(r);
+ var k=document.createElement("i");c.appendChild(k);c.classList.add("on");
+ function hold(){if(c.classList.contains("auto")){var x=parseFloat(getComputedStyle(c).getPropertyValue("--x"))||50;c.classList.remove("auto");r.value=x;}}
+ r.addEventListener("pointerdown",hold);r.addEventListener("focus",function(){if(r.matches(":focus-visible"))hold();});
+ r.addEventListener("input",function(){hold();c.style.setProperty("--x",r.value+"%");});
+ if(!calm){c.classList.add("auto");new IntersectionObserver(function(e){c.classList.toggle("off",!e[0].isIntersecting);},{threshold:.15}).observe(c);}
+});
+})();
 /* 영선종합설비: 맑은 물 아래 타일 바닥(#pool), 떨어지는 물방울을 잠그는 수도꼭지(#tap), 집 안 물길. 외부 라이브러리 없음 */
 (function(){
 "use strict";
@@ -97,7 +110,7 @@ function ink(s,box,word){
 
 /* 머리줄 릴레이: 상호에서 출발한 물빛이 메뉴를 지나 전화번호까지 간다 */
 function relay(){
- var top=document.querySelector(".top"),el=top.querySelectorAll(".logo span,.nav a,.menu summary,.call"),end=0;
+ var top=document.querySelector(".top"),el=top.querySelectorAll(".logo,.logo span,.nav a,.menu summary,.call"),end=0;
  function lay(){el.forEach(function(x){var b=x.getBoundingClientRect();if(b.width){x.style.setProperty("--l",Math.round(b.left)+"px");end=Math.max(end,b.right);}});top.style.setProperty("--end",Math.round(end)+"px");}
  lay();addEventListener("resize",function(){end=0;lay();});top.classList.add("relay");}
 
