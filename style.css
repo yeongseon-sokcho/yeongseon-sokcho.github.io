@@ -114,8 +114,8 @@ h1,h2,h3,.logo{letter-spacing:-.03em}.logo{font-size:24px}
 .thaw text{font-size:18px;fill:#dfe7f0}
 .thawbox{background:var(--deep);color:#dfe7f0;padding:clamp(22px,4vw,44px);margin:0 0 30px}
 .patents{margin:0;border-top:1px solid var(--deep)}.patents div{padding:22px 0;border-bottom:1px solid var(--line)}.patents dt{font-size:20px;font-weight:var(--bold);line-height:1.45}.patents dd{margin:6px 0 0;color:var(--sub);max-width:38em}
-.certs{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.certs>div:nth-child(2){grid-row:span 2}.certs h3{margin-top:18px}.certs ul{list-style:none;padding:0}.certs small{display:block;font-size:14.5px;color:var(--sub)}
-@media(max-width:700px){.certs{display:block}.thaw .lab{display:none}}
+.certs ul{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:0 44px;border-top:1px solid var(--deep)}.certs li{margin:0;padding:15px 0;border-bottom:1px solid var(--line)}.certs small{display:block;font-size:14.5px;color:var(--sub)}
+@media(max-width:700px){.certs ul{grid-template-columns:1fr}.thaw .lab{display:none}}
 /* 열화상 첫 화면 */
 .plate .heat{stroke:#fff3cf;stroke-width:7;stroke-linecap:round;stroke-dasharray:46 420;opacity:.8;filter:blur(2.5px);animation:heat 7s linear infinite;display:block}.plate .heat:nth-of-type(2){animation-duration:9s}@keyframes heat{to{stroke-dashoffset:-466}}
 .plate path:not(.heat){stroke-dasharray:1200;--len:1200;animation:draw 1.9s .3s ease-out both}.plate circle{animation:ping 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ping{50%{transform:scale(1.7)}}
