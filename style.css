@@ -90,3 +90,40 @@ h1,h2,h3,.logo{letter-spacing:-.03em}.logo{font-size:24px}
 .way{padding:90px 0}.cut{width:100%}.cut .spot{display:none}.spots{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;list-style:none;margin:22px 0 0;padding:0}.spots b{display:block;font-family:var(--display);font-weight:500;font-size:22px;margin-bottom:4px}.spots a{display:block;padding:6px 0;color:var(--ink);font-size:16px;line-height:1.5}
 .strip:nth-of-type(n){flex-wrap:wrap;justify-content:flex-start;padding:0 20px;margin-bottom:84px;gap:10px}.strip:nth-of-type(n) .note{width:100%;order:-1;padding:0 0 12px}.strip:nth-of-type(n) figure:nth-of-type(n){width:calc(50% - 5px);margin-top:0}.strip:nth-of-type(n) figure:nth-of-type(2){margin-top:40px}.strip:nth-of-type(n) figure:nth-of-type(n) .im{aspect-ratio:4/5}
 .price th,.price td{padding:15px 16px;font-size:16px}.areas dl div{grid-template-columns:4.4em 1fr}.areas dd{display:block}.areas dd a{display:block;padding:5px 0}}
+
+/* 움직임: 물이 흐르는 방향과 열이 옮겨 가는 모습만 보여 준다. 글과 사진은 움직임이 꺼져도 그대로 보인다 */
+@view-transition{navigation:auto}
+.still{font:inherit;font-size:14.5px;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;padding:4px 0;margin:14px 0 0;cursor:pointer;opacity:.75}.still:hover{opacity:1}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@keyframes run{to{stroke-dashoffset:-240}}
+@keyframes draw{from{stroke-dashoffset:var(--len,900)}to{stroke-dashoffset:0}}
+@keyframes seen{from{opacity:0}}
+.flow path{fill:none;stroke:#ffe3c6;stroke-width:2;stroke-linecap:round;stroke-dasharray:14 26;animation:run 9s linear infinite}.flow .warm{stroke:#fff3df;animation-duration:14s}
+.needle{stroke:var(--deep);stroke-width:2.6;stroke-linecap:round;transform-origin:1084px 526px;animation:spin 7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.drop{fill:#4f8fa8;animation:fall 2.6s cubic-bezier(.5,0,.9,.5) infinite}@keyframes fall{0%{transform:scale(.2);opacity:0;transform-origin:526px 398px}35%{transform:scale(1);opacity:1;transform-origin:526px 398px}72%{transform:translateY(24px);opacity:1}80%,100%{transform:translateY(26px);opacity:0}}
+.pen path{stroke-dasharray:900;--len:900;animation:draw 1.5s .5s ease-out both}.pen text{animation:seen .9s .2s both}
+/* 해빙 그림 */
+.thaw{display:block;width:100%;overflow:visible}.thaw path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.thaw .wall{stroke:#48617f;stroke-width:40}.thaw .ice{stroke:#cfe8f6;stroke-width:28}
+.thaw .grow{stroke-dasharray:100 200;stroke-dashoffset:0;animation:melt 15s linear infinite}.thaw .hot{stroke:#d9731a;stroke-width:29}.thaw mask path{stroke:#fff;stroke-width:29}
+@keyframes melt{0%,3%{stroke-dashoffset:100;opacity:1}72%,92%{stroke-dashoffset:0;opacity:1}98%{stroke-dashoffset:0;opacity:0}99%,100%{stroke-dashoffset:100;opacity:0}}
+.thaw .run{stroke:#ffe0ba;stroke-width:4;stroke-dasharray:18 42;animation:run 4s linear infinite}
+.thaw .hose{stroke:#7d93ad;stroke-width:12}.thaw .thin{stroke-width:3;stroke:#ffc48a;stroke-dasharray:8 22}.thaw .back{stroke:#a8d4ec}
+.thaw .a{animation:run 4s linear infinite,turnA 8s step-end infinite}.thaw .b{animation:run 4s linear infinite,turnB 8s step-end infinite}@keyframes turnA{0%{opacity:1}50%{opacity:0}}@keyframes turnB{0%{opacity:0}50%{opacity:1}}
+.thaw .tank{fill:#0d1d32;stroke:#7d93ad;stroke-width:3}.thaw .level{fill:#d9731a}.thaw .pump,.thaw .sense{fill:#0d1d32;stroke:#cfd9e5;stroke-width:3}.thaw .blade{stroke:#cfd9e5;stroke-width:3;transform-origin:200px 90px;animation:spin2 1.6s linear infinite}@keyframes spin2{to{transform:rotate(360deg)}}
+.thaw text{font-size:18px;fill:#dfe7f0}
+.thawbox{background:var(--deep);color:#dfe7f0;padding:clamp(22px,4vw,44px);margin:0 0 30px}
+.patents{margin:0;border-top:1px solid var(--deep)}.patents div{padding:22px 0;border-bottom:1px solid var(--line)}.patents dt{font-size:20px;font-weight:var(--bold);line-height:1.45}.patents dd{margin:6px 0 0;color:var(--sub);max-width:38em}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.certs>div:nth-child(2){grid-row:span 2}.certs h3{margin-top:18px}.certs ul{list-style:none;padding:0}.certs small{display:block;font-size:14.5px;color:var(--sub)}
+@media(max-width:700px){.certs{display:block}.thaw .lab{display:none}}
+/* 열화상 첫 화면 */
+.plate .heat{stroke:#fff3cf;stroke-width:7;stroke-linecap:round;stroke-dasharray:46 420;opacity:.8;filter:blur(2.5px);animation:heat 7s linear infinite;display:block}.plate .heat:nth-of-type(2){animation-duration:9s}@keyframes heat{to{stroke-dashoffset:-466}}
+.plate path:not(.heat){stroke-dasharray:1200;--len:1200;animation:draw 1.9s .3s ease-out both}.plate circle{animation:ping 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ping{50%{transform:scale(1.7)}}
+.map .f{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:16 44;animation:run 7s linear infinite}
+.tech{background:var(--deep);color:#dfe7f0;padding:clamp(80px,11vw,160px) 0;margin-bottom:clamp(96px,14vw,210px)}.tech h2{color:#fff;font-size:clamp(28px,4.6vw,62px);line-height:1.25;max-width:13em}.tech .say{margin:26px 0 clamp(40px,6vw,80px) clamp(0px,33vw,420px);max-width:30em}.tech a{color:#fff;text-decoration-color:var(--accent)}
+.tech ol{padding-left:1.2em;margin:34px 0 clamp(56px,8vw,110px);display:grid;grid-template-columns:repeat(3,1fr);gap:14px 44px}.tech ol li{padding-left:.3em}.tech li::marker{color:var(--accent)}
+.tech .names{display:grid;grid-template-columns:1.25fr 1fr;gap:50px clamp(40px,8vw,120px);margin-bottom:40px}.tech h3{font-size:16px;color:#a9b6c6;margin:0 0 14px}.tech .names ul{list-style:none;padding:0;margin:0 0 36px}.tech .names div:first-child li{font-size:clamp(20px,2.3vw,30px);line-height:1.4;color:#fff;letter-spacing:-.03em;padding:15px 0;border-bottom:1px solid #2b405c}.tech .names div:last-child li{padding:5px 0}
+@media(max-width:820px){.tech .say{margin-left:0}.tech ol,.tech .names{grid-template-columns:1fr}.plate .heat{display:block}}
+/* 화면을 내리는 만큼 사진이 제자리를 잡는다. 지원하지 않는 브라우저에서는 그냥 사진이다 */
+@supports(animation-timeline:view()){.story .im,.strip .im{overflow:hidden}.story .im img,.strip .im img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 55%}@keyframes settle{from{transform:scale(1.13)}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.still{display:none}@view-transition{navigation:none}}
