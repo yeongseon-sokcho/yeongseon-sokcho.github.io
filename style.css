@@ -104,6 +104,8 @@ h1,h2,h3,.logo{letter-spacing:-.03em}.logo{font-size:24px}
 .logo{display:flex;align-items:center;gap:11px;position:relative}.logo svg{height:33px;width:auto;flex:none}.relay .logo::before{content:"";position:absolute;left:0;top:50%;height:33px;aspect-ratio:234/185;transform:translateY(-50%);background:linear-gradient(90deg,transparent,#5fc4c4 40%,#d6f5f2 50%,#5fc4c4 60%,transparent) calc(var(--hx) - var(--l,0px)) 0/260px 100% no-repeat;-webkit-mask:url(mark.svg) 0 0/100% 100%;mask:url(mark.svg) 0 0/100% 100%;pointer-events:none}
 .lockup{display:block;width:clamp(150px,16vw,210px);height:auto;margin-bottom:34px}footer .wrap{position:relative}footer .wrap::before{content:"";position:absolute;left:0;top:0;width:clamp(150px,16vw,210px);aspect-ratio:618/333;background:linear-gradient(105deg,transparent 40%,#e3a06a 48%,#fff 50%,#e3a06a 52%,transparent 60%) 100% 0/340% 100%;-webkit-mask:url(lockup.svg) 0 0/100% 100%;mask:url(lockup.svg) 0 0/100% 100%;animation:num 6.5s linear infinite;pointer-events:none}
 @media(max-width:560px){.logo{gap:8px}.logo svg,.relay .logo::before{height:28px}}@media(prefers-reduced-motion:reduce){.relay .logo::before,footer .wrap::before{display:none}}
+/* 첫 화면 세로 글씨: 지역 줄은 작게, 옆줄과 길이를 맞춘다 */
+.pool h1 .area{font-size:.68em;line-height:1.75}.pool h1 .area+span{margin-top:0}.pool h1 .area+span+span{margin-top:.95em}
 
 /* 움직임: 물이 흐르는 방향과 열이 옮겨 가는 모습만 보여 준다. 글과 사진은 움직임이 꺼져도 그대로 보인다 */
 @view-transition{navigation:auto}

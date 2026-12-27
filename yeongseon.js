@@ -101,11 +101,11 @@ function ink(s,box,word){
  gl.bindTexture(gl.TEXTURE_2D,tx);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(x){gl.texParameteri(gl.TEXTURE_2D,x[0],x[1]);});
  gl.uniform1i(s.U.X,0);
  return function(q){
-  c2.width=s.cv.width;c2.height=s.cv.height;var x=c2.getContext("2d"),b=box.getBoundingClientRect(),cs=getComputedStyle(word),fs=parseFloat(cs.fontSize)*q,vert=cs.writingMode.indexOf("vertical")===0;
-  x.fillStyle="#000";x.fillRect(0,0,c2.width,c2.height);x.fillStyle="#f00";x.font=cs.fontWeight+" "+fs+"px "+cs.fontFamily;x.textAlign="center";x.textBaseline="alphabetic";
-  var mt=x.measureText(vert?"고":"0"),up=(mt.actualBoundingBoxAscent-mt.actualBoundingBoxDescent)/2,w=document.createTreeWalker(word,NodeFilter.SHOW_TEXT),t,r=document.createRange();
-  while((t=w.nextNode()))for(var i=0;i<t.data.length;i++){if(!t.data[i].trim())continue;r.setStart(t,i);r.setEnd(t,i+1);var k=r.getBoundingClientRect(),ls=parseFloat(cs.letterSpacing)||0;
-   x.fillText(t.data[i],(k.left+(k.width-(vert?0:ls))/2-b.left)*q,(k.top+(k.height-(vert?ls:0))/2-b.top)*q+up);}
+  c2.width=s.cv.width;c2.height=s.cv.height;var x=c2.getContext("2d"),b=box.getBoundingClientRect(),cs=getComputedStyle(word),vert=cs.writingMode.indexOf("vertical")===0;
+  x.fillStyle="#000";x.fillRect(0,0,c2.width,c2.height);x.fillStyle="#f00";x.textAlign="center";x.textBaseline="alphabetic";
+  var mt,up,w=document.createTreeWalker(word,NodeFilter.SHOW_TEXT),t,r=document.createRange();
+  while((t=w.nextNode())){x.font=cs.fontWeight+" "+parseFloat(getComputedStyle(t.parentNode).fontSize)*q+"px "+cs.fontFamily;mt=x.measureText(vert?"고":"0");up=(mt.actualBoundingBoxAscent-mt.actualBoundingBoxDescent)/2;for(var i=0;i<t.data.length;i++){if(!t.data[i].trim())continue;r.setStart(t,i);r.setEnd(t,i+1);var k=r.getBoundingClientRect(),ls=parseFloat(cs.letterSpacing)||0;
+   x.fillText(t.data[i],(k.left+(k.width-(vert?0:ls))/2-b.left)*q,(k.top+(k.height-(vert?ls:0))/2-b.top)*q+up);}}
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c2);};}
 
 /* 머리줄 릴레이: 상호에서 출발한 물빛이 메뉴를 지나 전화번호까지 간다 */
